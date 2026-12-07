@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie's Hub | Good Food. Great Mood.</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fffaf5;--surface:#fff;--text:#30251f;--muted:#766b63;--accent:#e87935;--soft:#fff0e2;--border:#eee1d6}
+body.dark{--bg:#191715;--surface:#28231f;--text:#fff8f0;--muted:#c9bdb2;--accent:#ff9a55;--soft:#382b22;--border:#494039}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:.3s}
+header{position:sticky;top:0;z-index:20;background:var(--surface);padding:15px 6%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 15px #0001;gap:15px}
+.logo{font-size:25px;font-weight:800;color:var(--accent);cursor:pointer}
+nav{display:flex;gap:17px;align-items:center}
+nav a{text-decoration:none;color:var(--text);font-size:14px;font-weight:bold;cursor:pointer}
+nav a:hover,nav a.active{color:var(--accent)}
+.header-actions{display:flex;gap:8px}
+button{border:0;padding:12px 20px;border-radius:25px;background:var(--accent);color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.88}
+.icon-btn{background:var(--soft);color:var(--text);padding:10px 13px}
+.menu-btn{display:none}
+.page{display:none}
+.page.active{display:block}
+.hero{min-height:540px;padding:80px 9%;display:flex;align-items:center;justify-content:space-between;gap:35px;background:linear-gradient(120deg,#fff0df,#fffaf5)}
+body.dark .hero{background:linear-gradient(120deg,#38291e,#211d19)}
+.hero-content{max-width:570px}
+.tag{color:var(--accent);font-size:13px;font-weight:bold;letter-spacing:2px;margin-bottom:12px}
+h1{font-size:clamp(42px,6vw,70px);line-height:1.08;margin-bottom:20px}
+h1 span,h2 span{color:var(--accent)}
+h2{font-size:36px;margin-bottom:15px}
+.hero p{color:var(--muted);margin-bottom:22px}
+.hero-image{width:43%;height:370px;object-fit:cover;border-radius:35px;box-shadow:0 15px 35px #0002}
+.section{padding:70px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 25px #0002}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card-content{padding:20px}
+.card h3{font-size:21px;margin-bottom:7px}
+.card p{font-size:14px;color:var(--muted);margin-bottom:12px}
+.price{color:var(--accent);font-weight:bold;font-size:19px}
+.card button{margin-top:12px}
+.page-banner{padding:75px 8%;background:var(--soft)}
+.page-banner p{color:var(--muted)}
+.page-banner h1{font-size:55px}
+.search-box{max-width:550px;margin:0 auto 30px}
+.search-box input{width:100%}
+input,textarea,select{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:15px Arial;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.category-card{text-align:center;padding-bottom:20px}
+.category-card img{height:190px}
+.category-card h3{padding:12px}
+.about-layout,.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.about-layout p,.contact-layout p{color:var(--muted);margin:12px 0}
+.about-box{background:var(--soft);border-radius:25px;padding:45px;text-align:center;font-size:80px}
+.about-box h3{font-size:25px}
+.service-card{padding:30px;text-align:center}
+.service-icon{font-size:48px}
+.service-card p{color:var(--muted)}
+.gallery-slider{max-width:850px;margin:auto;position:relative}
+.gallery-slide{display:none}
+.gallery-slide.active{display:block}
+.gallery-slide img{width:100%;height:350px;object-fit:cover;border-radius:22px}
+.slider-controls{display:flex;justify-content:center;gap:12px;margin:15px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:40px}
+.gallery-grid img{width:100%;height:170px;object-fit:cover;border-radius:15px;cursor:pointer}
+.form-card,.cart-box{max-width:750px;margin:auto;background:var(--surface);border:1px solid var(--border);padding:30px;border-radius:22px}
+.form-card form{display:flex;flex-direction:column;gap:13px}
+.form-message{color:var(--accent);font-weight:bold;min-height:22px}
+.auth-tabs{display:flex;gap:10px;margin-bottom:20px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--border)}
+.cart-item p{color:var(--muted);font-size:14px}
+.cart-total{font-size:23px;font-weight:bold;text-align:right;margin:22px 0}
+.cart-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+footer{background:#29211c;color:#fff;padding:40px 8%}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h3{color:#ffad72;margin-bottom:12px}
+footer p,footer a{color:#ddd;text-decoration:none;font-size:14px}
+footer li{list-style:none;margin:7px 0}
+.copyright{text-align:center;border-top:1px solid #ffffff30;margin-top:25px;padding-top:20px;color:#ddd}
+.lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:50;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90%;max-height:85%;object-fit:contain}
+.lightbox button{position:absolute;right:20px;top:20px}
+@media(max-width:1000px){
+nav{gap:9px}
+nav a{font-size:12px}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:750px){
+header{flex-wrap:wrap}
+.menu-btn{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);padding:20px 7%;flex-direction:column;align-items:flex-start;box-shadow:0 8px 15px #0002}
+nav.open{display:flex}
+.hero{flex-direction:column;text-align:center;padding:55px 7%}
+.hero-image{width:100%;height:280px}
+.about-layout,.contact-layout{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:500px){
+.grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr 1fr}
+.gallery-slide img{height: 200px}
+.section{padding:45px 6%}
+.page-banner{padding:50px 6%}
+.page-banner h1{font-size:40px}
+.footer-grid{grid-template-columns:1fr}
+.cart-item{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo" onclick="go('home')">🍴 Foodie's Hub</div>
+
+<nav id="mainNav">
+<a onclick="go('home')" id="nav-home">Home</a>
+<a onclick="go('categories')" id="nav-categories">Categories</a>
+<a onclick="go('menu')" id="nav-menu">Menu</a>
+<a onclick="go('about')" id="nav-about">About</a>
+<a onclick="go('services')" id="nav-services">Services</a>
+<a onclick="go('gallery')" id="nav-gallery">Gallery</a>
+<a onclick="go('contact')" id="nav-contact">Contact</a>
+<a onclick="go('cart')" id="nav-cart">Cart (<span id="cartCount">0</span>)</a>
+<a onclick="go('auth')" id="nav-auth">Login</a>
+</nav>
+
+<div class="header-actions">
+<button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+</header>
+
+<main id="app"></main>
+
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)this.classList.remove('open')">
+<button onclick="document.getElementById('lightbox').classList.remove('open')">Close ✕</button>
+<img id="lightboxImg" alt="Food preview">
+</div>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h2>🍴 Foodie's Hub</h2>
+<p>Good Food. Great Mood.</p>
+<p>Discover delicious food and enjoy every bite.</p>
+</div>
+<div>
+<h3>Quick Links</h3>
+<ul>
+<li><a onclick="go('home')">Home</a></li>
+<li><a onclick="go('menu')">Menu</a></li>
+<li><a onclick="go('about')">About</a></li>
+<li><a onclick="go('contact')">Contact</a></li>
+</ul>
+</div>
+<div>
+<h3>Contact</h3>
+<p>📍 Rajkot, Gujarat</p>
+<p>📧 foodieshub@gmail.com</p>
+<p>🕐 10 AM – 10 PM</p>
+</div>
+</div>
+<div class="copyright">© 2026 Foodie's Hub. All Rights Reserved.</div>
+</footer>
+
+<script>
+const foods=[
+{id:1,name:"Classic Burger",price:180,category:"Burgers",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800",description:"A delicious burger with fresh vegetables and a tasty filling."},
+{id:2,name:"Cheese Pizza",price:280,category:"Pizza",image:"https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?q=80&w=388&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",description:"Cheesy pizza topped with fresh ingredients."},
+{id:3,name:"Creamy Pasta",price:250,category:"Pasta",image:"https://images.unsplash.com/photo-1612152328178-4a6c83d96429?q=80&w=425&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",description:"Creamy pasta prepared with a rich sauce."},
+{id:4,name:"Chocolate Donut",price:200,category:"Desserts",image:"https://images.unsplash.com/photo-1631143070457-c1aecc92abbc?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",description:"A soft donut with a delicious chocolate topping."},
+{id:5,name:"Veg Sandwich",price:150,category:"Snacks",image:"https://plus.unsplash.com/premium_photo-1738802845911-809a01acfa50?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",description:"Fresh sandwich with vegetables and tasty filling."},
+{id:6,name:"French Fries",price:100,category:"Snacks",image:"https://images.unsplash.com/photo-1598679253544-2c97992403ea?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",description:"Crispy golden fries, perfect for snack time."}
+];
+
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("foodiesHubCart")||"[]")}catch(e){cart=[]}
+
+function saveCart(){
+localStorage.setItem("foodiesHubCart",JSON.stringify(cart));
+updateCartCount();
+}
+
+function updateCartCount(){
+document.getElementById("cartCount").textContent=cart.reduce((sum,item)=>sum+item.qty,0);
+}
+
+function foodCards(list){
+if(!list.length)return "<p>No food items found.</p>";
+return list.map(food=>`
+<div class="card">
+<img src="${food.image}" alt="${food.name}">
+<div class="card-content">
+<h3>${food.name}</h3>
+<p>${food.description}</p>
+<div class="price">₹${food.price}</div>
+<button onclick="addToCart(${food.id})">Add to Cart +</button>
+</div>
+</div>`).join("");
+}
+
+const pages={
+
+home:`
+<section class="page active">
+<div class="hero">
+<div class="hero-content">
+<p class="tag">WELCOME TO FOODIE'S HUB</p>
+<h1>Good Food.<br><span>Great Mood.</span></h1>
+<p>Explore delicious food, discover your favourites and enjoy every bite.</p>
+<button onclick="go('menu')">Explore Our Menu →</button>
+</div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1000" alt="Delicious food">
+</div>
+<section class="section">
+<div class="section-title">
+<p class="tag">EXPLORE OUR FOOD</p>
+<h2>Popular <span>Categories</span></h2>
+</div>
+<div class="grid">
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"><h3>🍔 Burgers</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700"><h3>🍕 Pizza</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"><h3>🍝 Pasta</h3></div>
+</div>
+</section>
+<section class="section">
+<div class="section-title"><p class="tag">CUSTOMER FAVOURITES</p><h2>Popular <span>Menu Items</span></h2></div>
+<div class="grid">${foodCards(foods.slice(0,3))}</div>
+</section>
+</section>`,
+
+categories:`
+<section class="page">
+<div class="page-banner"><p class="tag">DISCOVER YOUR FAVOURITES</p><h1>Food <span>Categories</span></h1><p>Choose your favourite type of food.</p></div>
+<section class="section">
+<div class="grid">
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700"><h3>Burgers</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700"><h3>Pizza</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"><h3>Pasta</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700"><h3>Desserts</h3></div>
+<div class="card category-card"><img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700"><h3>Snacks</h3></div>
+</div>
+</section>
+</section>`,
+
+menu:`
+<section class="page">
+<div class="page-banner"><p class="tag">TASTY AND FRESH</p><h1>Our <span>Food Menu</span></h1><p>Find something delicious for every mood.</p></div>
+<section class="section">
+<div class="search-box"><input id="foodSearch" placeholder="Search food items..." oninput="filterFoods(this.value)"></div>
+<div class="grid" id="foodGrid">${foodCards(foods)}</div>
+</section>
+</section>`,
+
+about:`
+<section class="page">
+<div class="page-banner"><p class="tag">OUR STORY</p><h1>About <span>Foodie's Hub</span></h1><p>Good food brings people together.</p></div>
+<section class="section about-layout">
+<div>
+<p class="tag">WHO WE ARE</p>
+<h2>Making food discovery <span>enjoyable.</span></h2>
+<p>Foodie's Hub is a food discovery website created to make exploring different food items simple and enjoyable.</p>
+<p>Our website brings together popular food categories, menu items and useful information in one place.</p>
+<p>Our aim is to provide visitors with an attractive and easy-to-use food website.</p>
+</div>
+<div class="about-box">🍽️<h3>Fresh Food, Happy Moments</h3><p>Good food creates great memories.</p></div>
+</section>
+</section>`,
+
+services:`
+<section class="page">
+<div class="page-banner"><p class="tag">WHAT WE OFFER</p><h1>Our <span>Services</span></h1><p>Simple options for a better food experience.</p></div>
+<section class="section">
+<div class="grid">
+<div class="card service-card"><div class="service-icon">🍽️</div><h3>Dine In</h3><p>Enjoy your favourite food in a comfortable setting.</p></div>
+<div class="card service-card"><div class="service-icon">🥡</div><h3>Takeaway</h3><p>Choose your food and take it along with you.</p></div>
+<div class="card service-card"><div class="service-icon">🛵</div><h3>Fast Delivery</h3><p>Convenient food delivery service concept.</p></div>
+<div class="card service-card"><div class="service-icon">🎉</div><h3>Party Orders</h3><p>Food options for gatherings and celebrations.</p></div>
+</div>
+</section>
+</section>`,
+
+gallery:`
+<section class="page">
+<div class="page-banner"><p class="tag">FOOD MOMENTS</p><h1>Our <span>Gallery</span></h1><p>A collection of delicious food pictures.</p></div>
+<section class="section">
+<div class="gallery-slider" id="foodSlider">
+<div class="gallery-slide active"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200" alt="Burger"></div>
+<div class="gallery-slide"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=1200" alt="Pizza"></div>
+<div class="gallery-slide"><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200" alt="Pasta"></div>
+<div class="gallery-slide"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=1200" alt="Donut"></div>
+</div>
+<div class="slider-controls">
+<button onclick="changeSlide(-1)">← Previous</button>
+<button onclick="changeSlide(1)">Next →</button>
+</div>
+<div class="gallery-grid">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700" alt="Burger">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Pizza">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700" alt="Pasta">
+<img onclick="openLightbox(this)" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=700" alt="Donut">
+</div>
+</section>
+</section>`,
+
+contact:`
+<section class="page">
+<div class="page-banner"><p class="tag">GET IN TOUCH</p><h1>Contact <span>Us</span></h1><p>We would love to hear from you.</p></div>
+<section class="section contact-layout">
+<form onsubmit="sendMessage(event)">
+<input id="contactName" required minlength="2" placeholder="Your Name">
+<input type="email" required placeholder="Your Email">
+<input id="contactPhone" type="tel" pattern="[6-9][0-9]{9}" required placeholder="10-digit Mobile Number">
+<textarea rows="5" required placeholder="Your Message"></textarea>
+<button type="submit">Send Message →</button>
+<p class="form-message" id="contactMsg"></p>
+</form>
+<div class="about-box">📩<h3>Foodie's Hub</h3><p>Email: foodieshub@gmail.com</p><p>Location: Rajkot, Gujarat</p><p>Opening Hours: 10 AM – 10 PM</p></div>
+</section>
+</section>`,
+
+cart:`
+<section class="page">
+<div class="page-banner"><p class="tag">YOUR SELECTION</p><h1>Shopping <span>Cart</span></h1><p>Review the items you have added.</p></div>
+<section class="section"><div class="cart-box" id="cartContent"></div></section>
+</section>`,
+
+auth:`
+<section class="page">
+<div class="page-banner"><p class="tag">WELCOME BACK</p><h1>Foodie's <span>Account</span></h1><p>Login or create an account.</p></div>
+<section class="section">
+<div class="form-card">
+<div class="auth-tabs">
+<button type="button" onclick="showAuth('login')">Login</button>
+<button type="button" onclick="showAuth('register')">Register</button>
+</div>
+<form id="loginForm" onsubmit="loginUser(event)">
+<h2>Login</h2>
+<input id="loginEmail" type="email" required placeholder="Email Address">
+<input id="loginPassword" type="password" required minlength="8" placeholder="Password">
+<button type="submit">Login</button>
+<p class="form-message" id="loginMsg"></p>
+</form>
+<form id="registerForm" style="display:none" onsubmit="registerUser(event)">
+<h2>Create Account</h2>
+<input id="regName" required minlength="2" placeholder="Full Name">
+<input id="regEmail" type="email" required placeholder="Email Address">
+<input id="regPhone" type="tel" pattern="[6-9][0-9]{9}" required placeholder="10-digit Mobile Number">
+<input id="regPassword" type="password" minlength="8" required placeholder="Create Password">
+<input id="regConfirm" type="password" minlength="8" required placeholder="Confirm Password">
+<button type="submit">Create Account</button>
+<p class="form-message" id="registerMsg"></p>
+</form>
+</div>
+</section>
+</section>`
+};
+
+function go(page){
+document.getElementById("app").innerHTML=pages[page]||pages.home;
+document.querySelector("#app .page").classList.add("active");
+document.querySelectorAll("nav a").forEach(a=>a.classList.remove("active"));
+let link=document.getElementById("nav-"+page);
+if(link)link.classList.add("active");
+document.getElementById("mainNav").classList.remove("open");
+window.scrollTo(0,0);
+if(page==="cart")renderCart();
+}
+
+function toggleMenu(){
+document.getElementById("mainNav").classList.toggle("open");
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+let dark=document.body.classList.contains("dark");
+document.getElementById("themeBtn").textContent=dark?"☀️":"🌙";
+localStorage.setItem("foodiesTheme",dark?"dark":"light");
+}
+
+if(localStorage.getItem("foodiesTheme")==="dark"){
+document.body.classList.add("dark");
+document.getElementById("themeBtn").textContent="☀️";
+}
+
+function addToCart(id){
+let food=foods.find(item=>item.id===id);
+let existing=cart.find(item=>item.id===id);
+if(existing)existing.qty++;
+else cart.push({...food,qty:1});
+saveCart();
+alert(food.name+" added to your cart!");
+}
+
+function renderCart(){
+let box=document.getElementById("cartContent");
+if(!cart.length){
+box.innerHTML="<h2>Your cart is empty.</h2><p>Explore our menu and add your favourite food.</p><br><button onclick=\"go('menu')\">Explore Menu</button>";
+return;
+}
+let total=0;
+let html="";
+cart.forEach(item=>{
+total+=item.price*item.qty;
+html+=`
+<div class="cart-item">
+<div><h3>${item.name}</h3><p>₹${item.price} × ${item.qty}</p></div>
+<div>
+<button onclick="changeQty(${item.id},-1)">−</button>
+<strong>${item.qty}</strong>
+<button onclick="changeQty(${item.id},1)">+</button>
+<button onclick="removeItem(${item.id})">Remove</button>
+</div>
+</div>`;
+});
+box.innerHTML=html+`
+<div class="cart-total">Total: ₹${total}</div>
+<div class="cart-actions">
+<button onclick="clearCart()">Clear Cart</button>
+<button onclick="checkout()">Place Demo Order</button>
+</div>
+<p class="form-message" id="orderMsg"></p>`;
+}
+
+function changeQty(id,amount){
+let item=cart.find(x=>x.id===id);
+if(!item)return;
+item.qty+=amount;
+if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+saveCart();
+renderCart();
+}
+
+function removeItem(id){
+cart=cart.filter(x=>x.id!==id);
+saveCart();
+renderCart();
+}
+
+function clearCart(){
+cart=[];
+saveCart();
+renderCart();
+}
+
+function checkout(){
+if(!cart.length)return;
+alert("Demo order placed successfully! No real order or payment was processed.");
+cart=[];
+saveCart();
+renderCart();
+}
+
+function filterFoods(value){
+let q=value.toLowerCase();
+let filtered=foods.filter(food=>
+food.name.toLowerCase().includes(q)||
+food.category.toLowerCase().includes(q)||
+food.description.toLowerCase().includes(q)
+);
+document.getElementById("foodGrid").innerHTML=foodCards(filtered);
+}
+
+let slideIndex=0;
+function changeSlide(direction){
+let slides=document.querySelectorAll(".gallery-slide");
+if(!slides.length)return;
+slides[slideIndex].classList.remove("active");
+slideIndex=(slideIndex+direction+slides.length)%slides.length;
+slides[slideIndex].classList.add("active");
+}
+
+function openLightbox(img){
+document.getElementById("lightboxImg").src=img.src;
+document.getElementById("lightbox").classList.add("open");
+}
+
+function sendMessage(e){
+e.preventDefault();
+let phone=document.getElementById("contactPhone").value;
+if(!/^[6-9][0-9]{9}$/.test(phone)){
+document.getElementById("contactMsg").textContent="Please enter a valid 10-digit mobile number.";
+return;
+}
+document.getElementById("contactMsg").textContent="Thank you! Your message has been submitted.";
+e.target.reset();
+}
+
+function showAuth(type){
+document.getElementById("loginForm").style.display=type==="login"?"flex":"none";
+document.getElementById("registerForm").style.display=type==="register"?"flex":"none";
+}
+
+function getAccounts(){
+try{return JSON.parse(localStorage.getItem("foodiesAccounts")||"[]")}
+catch(e){return []}
+}
+
+async function hashPassword(password){
+if(!crypto.subtle)throw new Error("Please use VS Code Live Server for this demo.");
+let data=new TextEncoder().encode(password);
+let result=await crypto.subtle.digest("SHA-256",data);
+return Array.from(new Uint8Array(result)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function registerUser(e){
+e.preventDefault();
+let msg=document.getElementById("registerMsg");
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim().toLowerCase();
+let phone=document.getElementById("regPhone").value;
+let password=document.getElementById("regPassword").value;
+let confirm=document.getElementById("regConfirm").value;
+
+if(password!==confirm){
+msg.textContent="Passwords do not match.";
+return;
+}
+if(!/^[6-9][0-9]{9}$/.test(phone)){
+msg.textContent="Enter a valid 10-digit mobile number.";
+return;
+}
+let accounts=getAccounts();
+if(accounts.some(a=>a.email===email)){
+msg.textContent="This email is already registered. Please login.";
+return;
+}
+try{
+let passwordHash=await hashPassword(password);
+accounts.push({name,email,phone,passwordHash});
+localStorage.setItem("foodiesAccounts",JSON.stringify(accounts));
+msg.textContent="Registration successful! You can now login.";
+e.target.reset();
+}catch(error){
+msg.textContent=error.message;
+}
+}
+
+async function loginUser(e){
+e.preventDefault();
+let msg=document.getElementById("loginMsg");
+let email=document.getElementById("loginEmail").value.trim().toLowerCase();
+let password=document.getElementById("loginPassword").value;
+let account=getAccounts().find(a=>a.email===email);
+if(!account){
+msg.textContent="Account not found. Please register first.";
+return;
+}
+try{
+let passwordHash=await hashPassword(password);
+if(passwordHash!==account.passwordHash){
+msg.textContent="Incorrect password. Please try again.";
+return;
+}
+msg.textContent="Welcome, "+account.name+"! Login successful.";
+e.target.reset();
+}catch(error){
+msg.textContent=error.message;
+}
+}
+
+updateCartCount();
+go("home");
+</script>
+</body>
+</html>
